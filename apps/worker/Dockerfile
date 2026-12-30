@@ -2,7 +2,7 @@
 #   docker build -f apps/worker/Dockerfile -t tp-worker .
 
 # Node 24 on Debian 13 (trixie), by the index digest Dependabot's docker entry updates; both stages, both images.
-FROM node:24-trixie-slim@sha256:43b9ba1142b8dcf33fa8f922ca1be85714adc444e0586c7cf7726daaeabc1bea AS build
+FROM node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6 AS build
 WORKDIR /repo
 # pnpm at the exact version package.json's packageManager names, so no version is written here (tools/check-toolchain
 # refuses one). install-pnpm.sh packs that version from the registry and installs the tarball only when its sha512
@@ -20,7 +20,7 @@ RUN pnpm --filter @tp/worker build
 # cannot drift from the manifests (docs/adr/0058; test matrix CI-18).
 RUN mkdir /out && cp -RL apps/worker/node_modules/playwright-core /out/playwright-core
 
-FROM node:24-trixie-slim@sha256:43b9ba1142b8dcf33fa8f922ca1be85714adc444e0586c7cf7726daaeabc1bea AS runtime
+FROM node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6 AS runtime
 ENV NODE_ENV=production
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 WORKDIR /app
